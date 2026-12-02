@@ -8,7 +8,7 @@ New-Item -ItemType Directory -Path $assets -Force | Out-Null
 $manifest = Get-ModernMenuManifestText
 [IO.File]::WriteAllText((Join-Path $layout 'AppxManifest.xml'), $manifest, [Text.UTF8Encoding]::new($false))
 Add-Type -AssemblyName System.Drawing
-$icon = [Drawing.Icon]::new((Join-Path $repo 'src\App\Assets\flect.ico'), 256, 256)
+$icon = [Drawing.Icon]::new((Join-Path $repo 'src\Assets\flect.ico'), 256, 256)
 $source = $icon.ToBitmap()
 foreach ($entry in @(@('StoreLogo', 50), @('Logo44', 44), @('Logo150', 150))) {
     $bitmap = [Drawing.Bitmap]::new([int]$entry[1], [int]$entry[1])

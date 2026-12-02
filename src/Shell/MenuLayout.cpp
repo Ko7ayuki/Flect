@@ -305,6 +305,45 @@ std::vector<MenuNode> BuildText(const SelectionInfo& selection, const LabelTable
   return items;
 }
 
+std::vector<MenuNode> BuildFont(const SelectionInfo& selection, const LabelTable& text) {
+  bool hasCollection = false;
+  bool hasSingle = false;
+  for (const std::wstring& format : selection.formats) {
+    const auto& collections = Sel::FontCollectionFormats();
+    if (std::find(collections.begin(), collections.end(), format) != collections.end()) {
+      hasCollection = true;
+    } else {
+      hasSingle = true;
+    }
+  }
+
+  std::vector<MenuNode> items;
+  if (!hasCollection) {
+    std::vector<MenuNode> convert =
+        ConversionItems(Sel::FontFormats(), selection.formats, L"font");
+    if (!convert.empty()) {
+      items.push_back(Popup(L"font.convert", text.convert, std::move(convert)));
+    }
+  } else if (!hasSingle) {
+    items.push_back(Leaf(L"font.split", text.split, L"font.split"));
+    std::vector<MenuNode> convert =
+        ConversionItems(Sel::FontCollectionFormats(), selection.formats, L"font");
+    if (!convert.empty()) {
+      items.push_back(Popup(L"font.convert", text.convert, std::move(convert)));
+    }
+  }
+
+  if (selection.paths.size() > 1 || (hasCollection && hasSingle)) {
+    std::vector<MenuNode> combine;
+    for (const std::wstring& format : Sel::FontCollectionFormats()) {
+      combine.push_back(Leaf(L"font.combine." + format, Label::kToPrefix + format,
+                             L"font.combine?to=" + format));
+    }
+    items.push_back(Popup(L"font.combine", text.combine, std::move(combine)));
+  }
+  return items;
+}
+
 std::vector<MenuNode> BuildJar(const LabelTable& text) {
   return {Leaf(L"jar.decompile", text.decompile, L"jar.decompile")};
 }
@@ -356,6 +395,9 @@ std::vector<MenuNode> MenuLayout::Build(const SelectionInfo& selection,
       break;
     case Category::Archive:
       nodes = BuildArchive(text);
+      break;
+    case Category::Font:
+      nodes = BuildFont(selection, text);
       break;
     case Category::None:
       break;

@@ -29,6 +29,11 @@ constexpr FormatMapping kAudioExtensions[] = {
     {L"aac", L"AAC"}, {L"ogg", L"OGG"}, {L"wma", L"WMA"},
 };
 
+constexpr FormatMapping kFontExtensions[] = {
+    {L"ttf", L"TTF"}, {L"otf", L"OTF"}, {L"woff", L"WOFF"}, {L"woff2", L"WOFF2"},
+    {L"ttc", L"TTC"}, {L"otc", L"OTC"},
+};
+
 constexpr FormatMapping kTextFormats[] = {
     {L"txt", L"TXT"},   {L"text", L"TXT"},  {L"json", L"JSON"}, {L"csv", L"CSV"},
     {L"xml", L"XML"},   {L"ini", L"INI"},   {L"cfg", L"CFG"},   {L"conf", L"CFG"},
@@ -117,6 +122,10 @@ Classification Classify(const std::wstring& path, bool isDirectory) {
           Lookup(kAudioExtensions, std::size(kAudioExtensions), extension)) {
     return {Category::Audio, audio};
   }
+  if (const wchar_t* font =
+          Lookup(kFontExtensions, std::size(kFontExtensions), extension)) {
+    return {Category::Font, font};
+  }
   if (IsTextExtension(extension)) {
     const wchar_t* text = Lookup(kTextFormats, std::size(kTextFormats), extension);
     return {Category::Text, text ? text : L"TEXT"};
@@ -141,6 +150,16 @@ const std::vector<std::wstring>& Sel::VideoFormats() {
 const std::vector<std::wstring>& Sel::AudioFormats() {
   static const std::vector<std::wstring> formats = {L"MP3", L"M4A", L"WAV", L"AIF",
                                                     L"AIFF", L"AAC", L"OGG", L"WMA"};
+  return formats;
+}
+
+const std::vector<std::wstring>& Sel::FontFormats() {
+  static const std::vector<std::wstring> formats = {L"TTF", L"OTF", L"WOFF", L"WOFF2"};
+  return formats;
+}
+
+const std::vector<std::wstring>& Sel::FontCollectionFormats() {
+  static const std::vector<std::wstring> formats = {L"TTC", L"OTC"};
   return formats;
 }
 

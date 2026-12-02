@@ -9,6 +9,7 @@
         xmlns:video="clr-namespace:Flect.Video"
         xmlns:image="clr-namespace:Flect.Image"
         xmlns:text="clr-namespace:Flect.Text"
+        xmlns:font="clr-namespace:Flect.Font"
         xmlns:ocr="clr-namespace:Flect.Ocr"
         xmlns:decompile="clr-namespace:Flect.Decompile"
         xmlns:preview="clr-namespace:Flect.ExplorerPreview"
@@ -37,6 +38,8 @@
     <Geometry x:Key="Icon.ImageFill">M 9.7 4.9 A 1.1 1.1 0 1 0 11.9 4.9 A 1.1 1.1 0 1 0 9.7 4.9 Z</Geometry>
 
     <Geometry x:Key="Icon.Text">M 3.72 2.6 H 9.2 C 9.53 2.6 9.85 2.73 10.08 2.96 L 13.04 5.92 C 13.27 6.15 13.4 6.47 13.4 6.8 V 12.28 C 13.4 12.95 12.85 13.5 12.18 13.5 H 3.72 C 3.05 13.5 2.5 12.95 2.5 12.28 V 3.82 C 2.5 3.15 3.05 2.6 3.72 2.6 Z M 9.2 2.6 V 5.92 H 13.4 M 5 8.9 H 11 M 5 10.9 H 8.8</Geometry>
+
+    <Geometry x:Key="Icon.Font">M 1.8 13.2 L 5.6 2.8 L 9.4 13.2 M 3.1 9.6 H 8.1 M 14.4 8.7 V 13.2 M 10 10.9 A 2.2 2.2 0 1 0 14.4 10.9 A 2.2 2.2 0 1 0 10 10.9 Z</Geometry>
 
     <Geometry x:Key="Icon.Ocr">M 3 4.2 H 7.6 M 3 6.5 H 5.9 M 6.7 10 A 3.3 3.3 0 1 0 13.3 10 A 3.3 3.3 0 1 0 6.7 10 Z M 12.4 12.4 L 14.6 14.6</Geometry>
 
@@ -271,8 +274,18 @@
                            VerticalAlignment="Center" />
               </StackPanel>
             </RadioButton>
-            <RadioButton x:Name="NavOcr" Style="{StaticResource NavItem}"
+            <RadioButton x:Name="NavFont" Style="{StaticResource NavItem}"
                          Checked="OnNavChanged" Tag="5">
+              <StackPanel Orientation="Horizontal">
+                <Grid Width="16" Height="16" VerticalAlignment="Center">
+                  <Path Data="{StaticResource Icon.Font}" Style="{StaticResource NavIcon}" Fill="Transparent" />
+                </Grid>
+                <TextBlock Text="{loc:T settings.nav.font}" Margin="11,0,0,0"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
+            <RadioButton x:Name="NavOcr" Style="{StaticResource NavItem}"
+                         Checked="OnNavChanged" Tag="6">
               <StackPanel Orientation="Horizontal">
                 <Grid Width="16" Height="16" VerticalAlignment="Center">
                   <Path Data="{StaticResource Icon.Ocr}" Style="{StaticResource NavIcon}" />
@@ -282,7 +295,7 @@
               </StackPanel>
             </RadioButton>
             <RadioButton x:Name="NavCode" Style="{StaticResource NavItem}"
-                         Checked="OnNavChanged" Tag="6">
+                         Checked="OnNavChanged" Tag="7">
               <StackPanel Orientation="Horizontal">
                 <Grid Width="16" Height="16" VerticalAlignment="Center">
                   <Path Data="{StaticResource Icon.Code}" Style="{StaticResource NavIcon}" />
@@ -292,7 +305,7 @@
               </StackPanel>
             </RadioButton>
             <RadioButton x:Name="NavOutput" Style="{StaticResource NavItem}"
-                         Checked="OnNavChanged" Tag="7">
+                         Checked="OnNavChanged" Tag="8">
               <StackPanel Orientation="Horizontal">
                 <Grid Width="16" Height="16" VerticalAlignment="Center">
                   <Path Data="{StaticResource Icon.Output}" Style="{StaticResource NavIcon}" />
@@ -302,7 +315,7 @@
               </StackPanel>
             </RadioButton>
             <RadioButton x:Name="NavPreview" Style="{StaticResource NavItem}"
-                         Checked="OnNavChanged" Tag="8">
+                         Checked="OnNavChanged" Tag="9">
               <StackPanel Orientation="Horizontal">
                 <Grid Width="16" Height="16" VerticalAlignment="Center">
                   <Path Data="{StaticResource Icon.Preview}" Style="{StaticResource NavIcon}" Fill="Transparent" />
@@ -338,6 +351,7 @@
             <video:VideoPage x:Name="PageVideo" Visibility="Collapsed" />
             <image:ImagePage x:Name="PageImage" Visibility="Collapsed" />
             <text:TextPage x:Name="PageText" Visibility="Collapsed" />
+            <font:FontPage x:Name="PageFont" Visibility="Collapsed" />
             <ocr:OcrPage x:Name="PageOcr" Visibility="Collapsed" />
             <decompile:DecompilePage x:Name="PageCode" Visibility="Collapsed" />
             <output:Output x:Name="PageOutput" Visibility="Collapsed" />

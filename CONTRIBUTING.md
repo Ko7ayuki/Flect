@@ -41,11 +41,13 @@ Please read this document before contributing. It helps smooth reviews and keeps
 ```
 Flect/
 ├── src/
+│   ├── Assets/             # Application icon, fonts, and README / promotional media
+│   │   ├── Fonts/          # Mona Sans and its license
+│   │   └── Introduction/   # Hero images, promotional videos, and the demo GIF
 │   ├── I18n/               # English, 日本語, 简体中文 strings for every component, and their generator
 │   ├── Shell/              # Classic Explorer menu (IContextMenu), ContextMenu.vcxproj
 │   │   └── Modern/         # Windows 11 menu (IExplorerCommand)
 │   ├── App/
-│   │   ├── Assets/         # Application icon and fonts
 │   │   ├── I18n/           # String lookup and the XAML markup extension
 │   │   ├── Display/        # Window chrome, number formatting, message boxes
 │   │   ├── Files/          # Output names, temporary files, Recycle Bin

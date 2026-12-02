@@ -9,7 +9,7 @@
 You don't have to search for converter on the browser or compress using Video Editor.
 
 <p align="center">
-  <img src="src/App/Assets/Introduction/Hero-En.png" alt="Flect - Right-click to do it all." width="860">
+  <img src="src/Assets/Introduction/Hero-En.png" alt="Flect - Right-click to do it all." width="860">
 </p>
 
 Transferred from Konayukiw/Flect because of Konayukiw suspension and this is the only official Flect repository.
@@ -118,6 +118,16 @@ RAR is read-only: Flect can extract `.rar` files but cannot create them. This is
 | **JSON** | Pretty print, sort keys with rules |
 | **JAR** | Decompile into a folder of readable Java source |
 
+### Fonts
+
+| | |
+| --- | --- |
+| **Convert** | Between TTF, OTF, WOFF and WOFF2, and between TTC and OTC |
+| **Split** | Take every font out of a TTC or OTC collection into a new folder |
+| **Combine** | Pack several fonts into one TTC or OTC, storing identical tables only once |
+
+Converting between TTF and OTF also converts the outlines between TrueType and CFF, so hinting does not carry over. Variable fonts can be converted to WOFF and WOFF2 only. A TTC holds TrueType outlines and an OTC holds CFF outlines, so combining converts the fonts that do not match.
+
 ## Conversion style
 
 | From | To |
@@ -133,6 +143,9 @@ RAR is read-only: Flect can extract `.rar` files but cannot create them. This is
 | **XML** | JSON |
 | **INI, CFG, CONF** | JSON, XML |
 | **JAR** | A folder of decompiled `.java` sources |
+| **TTF, OTF, WOFF, WOFF2** | Any other format in this row |
+| **TTC, OTC** | The other collection format, or the individual fonts with **Split** |
+| Several fonts → **Combine** | TTC, OTC |
 | **Folder** | ZIP, 7z, TAR, tar.gz archive of the folder |
 | Text encodings | UTF-8, UTF-8 (BOM), UTF-16, Shift_JIS |
 | Line endings | CRLF (Windows), LF (Unix) |
@@ -181,6 +194,7 @@ Open **Flect** from the Start menu.
 - **Video** - Codec, hardware acceleration (NVENC / Quick Sync / AMF), whether to favour speed or quality, GIF export settings, thumbnail format (PNG / JPG), JPG quality and maximum width, the rotation fill colour, and the subtitle model, device, language and output format.
 - **Image** - WebP fallback for compression, the colour Remove Background keys out, and exactly which metadata gets stripped.
 - **Text** - What to do with characters Shift_JIS cannot represent, and JSON key-sorting rules.
+- **Font** - WOFF2 compression level (Fast by default), the format and file names used by Split, and the font order used by Combine.
 - **OCR** - Recognition language, where the text goes, and the output encoding.
 - **Output** - Define where the processed files should go. For each features with new file generation, you can determine the path that output files directory. Both relative and absolute path are supported.
 - **Preview** - Which file types Flect previews, previewers from other apps to replace, the code font, the sample text for font files, and trusted folders.

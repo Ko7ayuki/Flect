@@ -135,5 +135,18 @@ internal static class Catalog
 
         MenuEntry.Group("jar", "JAR",
             MenuEntry.Leaf("jar.decompile", "Decompile")),
+
+        MenuEntry.Group("font", "Font",
+            MenuEntry.Group("font.convert", "Convert",
+                MenuEntry.Leaf("font.convert.TTF", "to TTF", "menu.to"),
+                MenuEntry.Leaf("font.convert.OTF", "to OTF", "menu.to"),
+                MenuEntry.Leaf("font.convert.WOFF", "to WOFF", "menu.to"),
+                MenuEntry.Leaf("font.convert.WOFF2", "to WOFF2", "menu.to"),
+                MenuEntry.Leaf("font.convert.TTC", "to TTC", "menu.to"),
+                MenuEntry.Leaf("font.convert.OTC", "to OTC", "menu.to")),
+            MenuEntry.Leaf("font.split", "Split"),
+            MenuEntry.Group("font.combine", "Combine",
+                MenuEntry.Leaf("font.combine.TTC", "to TTC", "menu.to"),
+                MenuEntry.Leaf("font.combine.OTC", "to OTC", "menu.to"))),
     ];
 }

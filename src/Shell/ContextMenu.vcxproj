@@ -99,7 +99,7 @@
     <ClInclude Include="Selection.h" />
   </ItemGroup>
 
-  <ItemGroup Condition="Exists('$(RepoRoot)src\App\Assets\flect.ico')">
+  <ItemGroup Condition="Exists('$(RepoRoot)src\Assets\flect.ico')">
     <ResourceCompile Include="ShellExt.rc" />
   </ItemGroup>
 

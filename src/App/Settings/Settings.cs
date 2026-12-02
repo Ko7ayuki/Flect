@@ -14,6 +14,7 @@ internal sealed class Settings
     public VideoSettings Video { get; set; } = new();
     public ImageSettings Image { get; set; } = new();
     public TextSettings Text { get; set; } = new();
+    public Font.FontSettings Font { get; set; } = new();
     public OcrSettings Ocr { get; set; } = new();
     public CodeSettings Code { get; set; } = new();
     public OutputSettings Output { get; set; } = new();

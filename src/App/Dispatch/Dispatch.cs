@@ -47,6 +47,10 @@ internal static class Dispatch
 
         "jar.decompile" => new Flect.Decompile.Decompile(request),
 
+        "font.convert" => new Flect.Font.Convert(request),
+        "font.split" => new Flect.Font.Split(request),
+        "font.combine" => new Flect.Font.Combine(request),
+
         _ => null,
     };
 }

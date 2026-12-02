@@ -60,7 +60,7 @@ $isccArgs = @(
     "/DOutputDir=$outputDir"
 )
 
-$icon = Join-Path $repoRoot 'src\App\Assets\flect.ico'
+$icon = Join-Path $repoRoot 'src\Assets\flect.ico'
 if (Test-Path $icon) { $isccArgs += "/DIconFile=$icon" }
 
 $isccArgs += (Join-Path $repoRoot 'setup\setup.iss')

@@ -9,7 +9,7 @@ public partial class SettingsWindow : Window
     private static readonly string[] Titles =
     [
         "settings.nav.general", "settings.nav.folder", "settings.nav.video",
-        "settings.nav.image", "settings.nav.text", "settings.nav.ocr", "settings.nav.code",
+        "settings.nav.image", "settings.nav.text", "settings.nav.font", "settings.nav.ocr", "settings.nav.code",
         "settings.nav.output", "settings.nav.preview",
     ];
 
@@ -25,7 +25,7 @@ public partial class SettingsWindow : Window
         Backdrop.Apply(this);
 
         _settings = Settings.Load();
-        _pages = [PageGeneral, PageFolder, PageVideo, PageImage, PageText, PageOcr, PageCode, PageOutput, PagePreview];
+        _pages = [PageGeneral, PageFolder, PageVideo, PageImage, PageText, PageFont, PageOcr, PageCode, PageOutput, PagePreview];
 
         Title = Loc.T("settings.title");
         SubtitleText.Text = Version();
@@ -104,10 +104,11 @@ public partial class SettingsWindow : Window
         2 => NavVideo,
         3 => NavImage,
         4 => NavText,
-        5 => NavOcr,
-        6 => NavCode,
-        7 => NavOutput,
-        8 => NavPreview,
+        5 => NavFont,
+        6 => NavOcr,
+        7 => NavCode,
+        8 => NavOutput,
+        9 => NavPreview,
         _ => NavGeneral,
     };
 
@@ -131,7 +132,7 @@ public partial class SettingsWindow : Window
 
         if (_settings.General.Theme != previousTheme)
         {
-            Flect.Settings.Theme.Theme.Apply(Application.Current, _settings.General.Theme);
+            Theme.Theme.Apply(Application.Current, _settings.General.Theme);
         }
 
         if (_settings.General.Language == previousLanguage) return false;
@@ -169,7 +170,7 @@ public partial class SettingsWindow : Window
         _settings = Settings.Load();
 
         Loc.Use(_settings.General.Language);
-        Flect.Settings.Theme.Theme.Apply(Application.Current, _settings.General.Theme);
+        Theme.Theme.Apply(Application.Current, _settings.General.Theme);
 
         var replacement = Replace();
         MessageBox.Show(replacement, Loc.T("settings.reset.done"), Branding.Name,

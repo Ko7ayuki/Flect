@@ -34,6 +34,9 @@ internal static class OutputList
         new("pdf.convert", "settings.output.pdf", "menu.pdf.convert", ["pdf.convert"]),
 
         new("archive.extract", "settings.output.archive", "menu.archive.extract", ["archive.extract"]),
+        new("font.convert", "settings.output.font", "menu.font.convert", ["font.convert"]),
+        new("font.split", "settings.output.font", "menu.font.split", ["font.split"]),
+        new("font.combine", "settings.output.font", "menu.font.combine", ["font.combine"]),
         new("folder.compress", "settings.nav.folder", "menu.folder.compress", ["folder.compress"]),
     ];
 

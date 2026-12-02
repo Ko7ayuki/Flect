@@ -71,24 +71,26 @@
     <InternalsVisibleTo Include="Evals" />
   </ItemGroup>
 
-  <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)Assets\flect.ico')">
-    <ApplicationIcon>Assets\flect.ico</ApplicationIcon>
+  <PropertyGroup>
+    <AssetsDir>$(RepoRoot)src\Assets\</AssetsDir>
   </PropertyGroup>
 
-  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)Assets\flect.ico')">
-    <Resource Include="Assets\flect.ico" />
+  <PropertyGroup Condition="Exists('$(AssetsDir)flect.ico')">
+    <ApplicationIcon>$(AssetsDir)flect.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('$(AssetsDir)flect.ico')">
+    <Resource Include="$(AssetsDir)flect.ico" Link="Assets\flect.ico" />
   </ItemGroup>
 
-  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)Assets\Fonts\Inter.ttf')">
-    <Resource Include="Assets\Fonts\Inter.ttf" />
-  </ItemGroup>
-  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)Assets\Fonts\Higure.ttf')">
-    <Resource Include="Assets\Fonts\Higure.ttf" />
+  <ItemGroup>
+    <Resource Include="$(AssetsDir)Fonts\*.ttf" Link="Assets\Fonts\%(Filename)%(Extension)" />
+    <Content Include="$(AssetsDir)Fonts\LICENSE-MonaSans.txt" Link="Assets\Fonts\LICENSE-MonaSans.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <Target Name="WarnMissingAppIcon" BeforeTargets="BeforeBuild"
-          Condition="!Exists('$(MSBuildThisFileDirectory)Assets\flect.ico')">
-    <Warning Text="Assets\flect.ico is missing - building without an application icon." />
+          Condition="!Exists('$(AssetsDir)flect.ico')">
+    <Warning Text="src\Assets\flect.ico is missing - building without an application icon." />
   </Target>
 
   <ItemGroup>

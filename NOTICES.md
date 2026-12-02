@@ -29,6 +29,7 @@ repository.
 | pdf.js (pdfjs-dist) | 6.5.438 | Apache-2.0 |
 | markdown-it | 15.0.3 | MIT |
 | HackGen Console | 2.10.0 | SIL OFL 1.1 |
+| Mona Sans | 2.0.27 | SIL OFL 1.1 |
 | faster-whisper | pip-installed, first use | MIT |
 | CTranslate2 | pip-installed, first use | MIT |
 | PyAV | pip-installed, first use | BSD-3-Clause |
@@ -215,6 +216,17 @@ unmodified, with the license in `preview\web\lib\fonts\LICENSE-HackGen.txt`.
 
 - Project: <https://github.com/yuru7/HackGen>
 - Copyright (c) 2019, Yuko OTAWARA
+- License: SIL Open Font License, Version 1.1
+
+### Mona Sans - SIL Open Font License 1.1
+
+The interface font of the Flect windows. The Regular, SemiBold and Display Bold
+TTF files are embedded unmodified, with the license in
+`Assets\Fonts\LICENSE-MonaSans.txt`. "Mona" is a Reserved Font Name of the
+project.
+
+- Project: <https://github.com/github/mona-sans>
+- Copyright 2022 The Mona Sans Project Authors
 - License: SIL Open Font License, Version 1.1
 
 ## Runtime Prerequisites (Non-bundled)
