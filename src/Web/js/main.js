@@ -22,7 +22,7 @@ try {
   const { hostname, pathname, protocol } = location;
   if (protocol === "https:" && /\.github\.io$/i.test(hostname) && /^\/Flect\//i.test(pathname)) {
     const badge = $(".dev-badge");
-    badge.textContent = "under development";
+    badge.textContent = "final release";
     badge.classList.add("show");
   }
 } catch {}
