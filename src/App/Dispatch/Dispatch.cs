@@ -21,6 +21,7 @@ internal static class Dispatch
         "image.ocr" => new Flect.Ocr.Ocr(request),
         "image.strip" => new Flect.Image.Metadata(request),
         "image.chromakey" => new Flect.Image.Cutout(request),
+        "image.colorPicker" => new Flect.Image.ColorPicker(request),
 
         "video.resize" => new Flect.Video.Resize(request),
         "video.trim" => new Flect.Video.Trim.Trim(request),

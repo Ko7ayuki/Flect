@@ -62,7 +62,8 @@ internal static class Catalog
                 MenuEntry.Leaf("image.convert.SVG", "to SVG", "menu.to")),
             MenuEntry.Leaf("image.ocr", "OCR"),
             MenuEntry.Leaf("image.strip", "Remove Metadata"),
-            MenuEntry.Leaf("image.chromakey", "Remove Background")),
+            MenuEntry.Leaf("image.chromakey", "Remove Background"),
+            MenuEntry.Leaf("image.colorPicker", "Color Picker")),
 
         MenuEntry.Group("video", "Video",
             MenuEntry.Group("video.resize", "Resize",

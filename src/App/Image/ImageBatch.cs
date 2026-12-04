@@ -42,7 +42,7 @@ internal abstract class ImageBatch(Request request) : Flect.Dispatch.Batch(reque
         working.Keep();
     }, progress.Token);
 
-    protected static bool SupportsAlpha(MagickFormat format) => format switch
+    internal static bool SupportsAlpha(MagickFormat format) => format switch
     {
         MagickFormat.Jpeg or MagickFormat.Jpg or MagickFormat.Jpe or MagickFormat.Bmp => false,
         _ => true,

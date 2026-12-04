@@ -193,6 +193,9 @@ std::vector<MenuNode> BuildImage(const SelectionInfo& selection, const ShellConf
   items.push_back(Leaf(L"image.ocr", text.ocr, L"image.ocr"));
   items.push_back(Leaf(L"image.strip", text.removeMetadata, L"image.strip"));
   items.push_back(Leaf(L"image.chromakey", text.removeBackground, L"image.chromakey"));
+  if (selection.paths.size() == 1) {
+    items.push_back(Leaf(L"image.colorPicker", text.colorPicker, L"image.colorPicker"));
+  }
   return items;
 }
 

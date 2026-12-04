@@ -72,6 +72,7 @@ Select as many files as you like - these run over the whole selection at once, n
 | **OCR** | Read the text out of an image, to a file, the clipboard, or just on screen |
 | **Remove Metadata** | Strip EXIF, GPS coordinates, comments and camera information |
 | **Remove Background** | Make one colour transparent |
+| **Color Picker** | Pick the colour of any pixel, copy it as HEX, RGB or RGBA |
 
 > OCR requires Windows language pack with OCR enabled. If you haven't downloaded the language you need, read [FAQ](#faq) for language pack setup.
 
