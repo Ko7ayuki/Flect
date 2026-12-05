@@ -25,6 +25,7 @@ public partial class ImagePage : UserControl, ISettings
 
         WebpFallbackBox.IsChecked = image.AllowWebpFallback;
         WebpQualitySlider.Value = image.WebpQuality;
+        AvifQualitySlider.Value = image.AvifQuality;
 
         BackgroundModeBox.SelectedIndex = image.BackgroundMode switch
         {
@@ -60,6 +61,7 @@ public partial class ImagePage : UserControl, ISettings
 
         image.AllowWebpFallback = WebpFallbackBox.IsChecked == true;
         image.WebpQuality = (int)Math.Round(WebpQualitySlider.Value);
+        image.AvifQuality = (int)Math.Round(AvifQualitySlider.Value);
 
         image.BackgroundMode = BackgroundModeBox.SelectedIndex switch
         {
@@ -81,6 +83,12 @@ public partial class ImagePage : UserControl, ISettings
     {
         if (WebpQualityLabel is null) return;
         WebpQualityLabel.Text = Math.Round(e.NewValue).ToString(CultureInfo.CurrentCulture);
+    }
+
+    private void OnAvifQualityChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (AvifQualityLabel is null) return;
+        AvifQualityLabel.Text = Math.Round(e.NewValue).ToString(CultureInfo.CurrentCulture);
     }
 
     private void OnToleranceChanged(object sender, RoutedPropertyChangedEventArgs<double> e)

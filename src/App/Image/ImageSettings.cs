@@ -6,6 +6,7 @@ internal sealed class ImageSettings
 
     public bool AllowWebpFallback { get; set; } = true;
     public int WebpQuality { get; set; } = 80;
+    public int AvifQuality { get; set; } = 50;
 
     public BackgroundRemovalMode BackgroundMode { get; set; } = BackgroundRemovalMode.AiWithFallback;
     public string BackgroundKeyColor { get; set; } = "#00FF00";

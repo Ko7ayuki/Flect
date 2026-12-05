@@ -31,12 +31,17 @@ internal sealed class Convert(Request request) : ImageBatch(request)
                 break;
 
             case "JPG":
+            case "BMP":
                 frame.BackgroundColor = MagickColors.White;
                 frame.Alpha(AlphaOption.Remove);
                 break;
 
             case "WEBP":
                 frame.Quality = (uint)Math.Clamp(Preferences.WebpQuality, 1, 100);
+                break;
+
+            case "AVIF":
+                frame.Quality = (uint)Math.Clamp(Preferences.AvifQuality, 1, 100);
                 break;
         }
     }

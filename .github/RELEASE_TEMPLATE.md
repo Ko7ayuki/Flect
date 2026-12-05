@@ -25,7 +25,7 @@ https://github.com/user-attachments/assets/52703db0-1c86-40a6-8b76-5c1300fe9277
 | **Resize** | Scale down by percentage, or to custom pixels |
 | **Compress** | Squeeze down to a target file size |
 | **Rotate** | Any angle - corners stay transparent, or turn white if the format has no alpha |
-| **Convert** | Between PNG, JPG, WEBP, HEIC, ICO, GIF and SVG |
+| **Convert** | Between PNG, JPG, WEBP, AVIF, HEIC, ICO, GIF, BMP and SVG |
 | **OCR** | Read the text out of an image, to a file, the clipboard, or just on screen |
 | **Remove Metadata** | Strip EXIF, GPS coordinates, comments and camera information |
 | **Remove Background** | Make one colour transparent |
@@ -79,7 +79,7 @@ RAR is read-only: Flect can extract `.rar` files but cannot create them. This is
 
 | From | To |
 | --- | --- |
-| **PNG, JPG, WEBP, HEIC, ICO, GIF, SVG** | Any other format in this row |
+| **PNG, JPG, WEBP, AVIF, HEIC, ICO, GIF, BMP, SVG** | Any other format in this row |
 | **MP4, MOV, MKV, M4A, AVI, WEBM, FLV** | Any other format in this row + GIF |
 | **MP3, WAV, AIF, AIFF, AAC, OGG, WMA** | Any other format in this row + M4A |
 | Video → **Extract Audio** | MP3, M4A, WAV, AIF, AIFF, AAC, OGG, WMA |

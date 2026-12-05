@@ -71,8 +71,10 @@ public sealed class ImageTests
     [Theory]
     [InlineData("JPG", MagickFormat.Jpeg)]
     [InlineData("WEBP", MagickFormat.WebP)]
+    [InlineData("AVIF", MagickFormat.Avif)]
     [InlineData("ICO", MagickFormat.Ico)]
     [InlineData("GIF", MagickFormat.Gif)]
+    [InlineData("BMP", MagickFormat.Bmp)]
     public async Task ConvertWritesTheTargetFormat(string target, MagickFormat expected)
     {
         TestSettings.Use();
@@ -84,6 +86,87 @@ public sealed class ImageTests
         var output = Path.Combine(folder, "alpha." + target.ToLowerInvariant());
         var info = new MagickImageInfo(output);
         Assert.Equal(expected, info.Format);
+    }
+
+    [Fact]
+    public async Task ConvertToAvifFollowsTheQualitySetting()
+    {
+        var sizes = new List<long>();
+        foreach (var quality in new[] { 20, 90 })
+        {
+            TestSettings.Use(settings => settings.Image.AvifQuality = quality);
+            var folder = Paths.NewFolder($"image-avif-q{quality}");
+            var input = await Fixtures.CopyAsync("photo.jpg", folder);
+
+            await Rig.RunCleanAsync("image.convert?to=AVIF", input);
+
+            sizes.Add(new FileInfo(Path.Combine(folder, "photo.avif")).Length);
+        }
+        Assert.True(sizes[0] < sizes[1], $"quality 20 gave {sizes[0]} bytes, quality 90 gave {sizes[1]} bytes");
+    }
+
+    [Fact]
+    public async Task ConvertToBmpFillsTransparencyWithWhite()
+    {
+        TestSettings.Use();
+        var folder = Paths.NewFolder("image-bmp");
+        var input = await Fixtures.CopyAsync("alpha.png", folder);
+
+        await Rig.RunCleanAsync("image.convert?to=BMP", input);
+
+        using var output = new MagickImage(Path.Combine(folder, "alpha.bmp"));
+        Assert.False(output.HasAlpha);
+        using var pixels = output.GetPixels();
+        var corner = pixels.GetPixel(0, 0).ToColor()!;
+        Assert.Equal((255, 255, 255), ((int)corner.R, (int)corner.G, (int)corner.B));
+        var centre = pixels.GetPixel(150, 100).ToColor()!;
+        Assert.Equal((255, 0, 0), ((int)centre.R, (int)centre.G, (int)centre.B));
+    }
+
+    [Theory]
+    [InlineData("avif", MagickFormat.Avif)]
+    [InlineData("bmp", MagickFormat.Bmp)]
+    public async Task ConvertReadsAvifAndBmp(string extension, MagickFormat format)
+    {
+        TestSettings.Use();
+        var folder = Paths.NewFolder("image-from-" + extension);
+        var master = await Fixtures.CopyAsync("photo.jpg", folder);
+        var input = Path.Combine(folder, "photo." + extension);
+        using (var source = new MagickImage(master))
+        {
+            source.Write(input, format);
+        }
+        File.Delete(master);
+
+        await Rig.RunCleanAsync("image.convert?to=PNG", input);
+
+        using var output = new MagickImage(Path.Combine(folder, "photo.png"));
+        Assert.Equal((400u, 300u), (output.Width, output.Height));
+    }
+
+    [Fact]
+    public async Task CompressKeepsAvifAsAvif()
+    {
+        TestSettings.Use();
+        const long target = 100 * 1024;
+        var folder = Paths.NewFolder("image-compress-avif");
+        var master = await Fixtures.CopyAsync("noise.png", folder);
+        var input = Path.Combine(folder, "noise.avif");
+        using (var source = new MagickImage(master))
+        {
+            source.Quality = 95;
+            source.Write(input, MagickFormat.Avif);
+        }
+        File.Delete(master);
+        Assert.True(new FileInfo(input).Length > target, "The AVIF fixture is already under the target.");
+
+        var progress = await Rig.RunCleanAsync($"image.compress?bytes={target}", input);
+
+        var output = Path.Combine(folder, "noise_compressed.avif");
+        Assert.True(File.Exists(output), "No AVIF output: " + string.Join(", ", Directory.GetFiles(folder).Select(Path.GetFileName)));
+        Assert.True(new FileInfo(output).Length <= target || progress.Warnings.Count > 0,
+                    $"{new FileInfo(output).Length} bytes and no warning");
+        Assert.Equal(MagickFormat.Avif, new MagickImageInfo(output).Format);
     }
 
     [Fact]

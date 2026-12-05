@@ -6,7 +6,7 @@ internal static class FileName
 {
     private static readonly HashSet<string> Decoys = new(StringComparer.OrdinalIgnoreCase)
     {
-        "png", "jpg", "jpeg", "webp", "heic", "heif", "ico", "gif", "svg", "bmp", "tif", "tiff",
+        "png", "jpg", "jpeg", "webp", "avif", "heic", "heif", "ico", "gif", "svg", "bmp", "tif", "tiff",
         "mp4", "mov", "mkv", "m4a", "avi", "webm", "flv", "wmv",
         "mp3", "wav", "aif", "aiff", "aac", "ogg", "wma", "flac",
         "pdf", "zip", "7z", "tar", "rar", "gz", "tgz",

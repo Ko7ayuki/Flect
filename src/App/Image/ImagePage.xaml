@@ -78,6 +78,21 @@
           <TextBlock Grid.Column="2" x:Name="WebpQualityLabel" Margin="12,0,0,0" MinWidth="30"
                      Style="{StaticResource Settings.Label}" />
         </Grid>
+
+        <Grid Margin="0,8,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150" />
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Style="{StaticResource Settings.Label}"
+                     Text="{loc:T settings.image.avifQuality}" />
+          <Slider Grid.Column="1" x:Name="AvifQualitySlider" Minimum="10" Maximum="100"
+                  TickFrequency="1" IsSnapToTickEnabled="True"
+                  ValueChanged="OnAvifQualityChanged" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="2" x:Name="AvifQualityLabel" Margin="12,0,0,0" MinWidth="30"
+                     Style="{StaticResource Settings.Label}" />
+        </Grid>
       </StackPanel>
     </Border>
 

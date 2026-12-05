@@ -14,9 +14,9 @@ struct FormatMapping {
 };
 
 constexpr FormatMapping kImageExtensions[] = {
-    {L"png", L"PNG"}, {L"jpg", L"JPG"},  {L"jpeg", L"JPG"}, {L"webp", L"WEBP"},
-    {L"heic", L"HEIC"}, {L"heif", L"HEIC"}, {L"ico", L"ICO"}, {L"gif", L"GIF"},
-    {L"svg", L"SVG"},
+    {L"png", L"PNG"},   {L"jpg", L"JPG"},   {L"jpeg", L"JPG"}, {L"webp", L"WEBP"},
+    {L"avif", L"AVIF"}, {L"heic", L"HEIC"}, {L"heif", L"HEIC"}, {L"ico", L"ICO"},
+    {L"gif", L"GIF"},   {L"bmp", L"BMP"},   {L"svg", L"SVG"},
 };
 
 constexpr FormatMapping kVideoExtensions[] = {
@@ -136,8 +136,9 @@ Classification Classify(const std::wstring& path, bool isDirectory) {
 }
 
 const std::vector<std::wstring>& Sel::ImageFormats() {
-  static const std::vector<std::wstring> formats = {L"PNG",  L"JPG", L"WEBP",
-                                                    L"HEIC", L"ICO", L"GIF", L"SVG"};
+  static const std::vector<std::wstring> formats = {L"PNG", L"JPG", L"WEBP",
+                                                    L"AVIF", L"HEIC", L"ICO",
+                                                    L"GIF", L"BMP", L"SVG"};
   return formats;
 }
 

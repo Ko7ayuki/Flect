@@ -79,16 +79,16 @@ const SEP = "-";
 const BAD_NAME = /[\\/:*?"<>|]/;
 const STRIP_NAME = /[\\/:*?"<>|\r\n]/g;
 
-const IMAGE_FORMATS = ["PNG", "JPG", "WEBP", "HEIC", "ICO", "GIF", "SVG"];
+const IMAGE_FORMATS = ["PNG", "JPG", "WEBP", "AVIF", "HEIC", "ICO", "GIF", "BMP", "SVG"];
 const VIDEO_FORMATS = ["MP4", "MOV", "MKV", "M4A", "AVI", "WEBM", "FLV"];
 const AUDIO_FORMATS = ["MP3", "M4A", "WAV", "AIF", "AIFF", "AAC", "OGG", "WMA"];
-const IMAGE_EXT = { png: "PNG", jpg: "JPG", jpeg: "JPG", webp: "WEBP", heic: "HEIC", heif: "HEIC", ico: "ICO", gif: "GIF", svg: "SVG" };
+const IMAGE_EXT = { png: "PNG", jpg: "JPG", jpeg: "JPG", webp: "WEBP", avif: "AVIF", heic: "HEIC", heif: "HEIC", ico: "ICO", gif: "GIF", bmp: "BMP", svg: "SVG" };
 const VIDEO_EXT = { mp4: "MP4", mov: "MOV", mkv: "MKV", m4a: "M4A", avi: "AVI", webm: "WEBM", flv: "FLV" };
 const AUDIO_EXT = { mp3: "MP3", wav: "WAV", aif: "AIF", aiff: "AIFF", aac: "AAC", ogg: "OGG", wma: "WMA" };
 const ARCHIVE_EXT = { zip: "ZIP", "7z": "7Z", tar: "TAR", rar: "RAR" };
 const TEXT_FORMAT = { txt: "TXT", text: "TXT", json: "JSON", csv: "CSV", xml: "XML", ini: "INI", cfg: "CFG", conf: "CFG", css: "CSS", html: "HTML", htm: "HTML", md: "MD", markdown: "MD" };
 const TEXT_EXT = new Set("txt text md markdown log csv tsv ini cfg conf json xml yaml yml toml html htm css js mjs cjs ts tsx jsx c h cpp hpp cc hh cs java kt py rb go rs php pl lua sh bash bat cmd ps1 psm1 sql srt vtt asc tex rst env props properties gradle cmake m mm swift vb r jl".split(" "));
-const IMAGE_WEIGHT = { PNG: 2.4, JPG: 0.55, WEBP: 0.35, HEIC: 0.3, ICO: 0.012, GIF: 0.9, SVG: 1.7 };
+const IMAGE_WEIGHT = { PNG: 2.4, JPG: 0.55, WEBP: 0.35, AVIF: 0.25, HEIC: 0.3, ICO: 0.012, GIF: 0.9, BMP: 3, SVG: 1.7 };
 const VIDEO_WEIGHT = { MP4: 1, MOV: 1.12, MKV: 1, M4A: 0.006, AVI: 1.5, WEBM: 0.72, FLV: 0.85 };
 const AUDIO_WEIGHT = { MP3: 1, M4A: 0.95, WAV: 7.5, AIF: 7.5, AIFF: 7.5, AAC: 0.92, OGG: 0.82, WMA: 0.93 };
 const LOOK = { folder: "folder", image: "image", video: "video", audio: "audio", pdf: "pdf", archive: "zip", text: "text", jar: "file", none: "file" };
@@ -679,7 +679,7 @@ const analyzeWin = (sel) => {
   close.addEventListener("click", win.close);
 };
 
-const PIXELS = { JPG: [4032, 3024], PNG: [1920, 1080], WEBP: [1280, 720], GIF: [480, 270], HEIC: [4032, 3024], ICO: [256, 256], SVG: [512, 512] };
+const PIXELS = { JPG: [4032, 3024], PNG: [1920, 1080], WEBP: [1280, 720], AVIF: [1920, 1080], GIF: [480, 270], HEIC: [4032, 3024], ICO: [256, 256], BMP: [1024, 768], SVG: [512, 512] };
 
 const clock = (seconds) => {
   const whole = Math.max(0, Math.round(seconds));

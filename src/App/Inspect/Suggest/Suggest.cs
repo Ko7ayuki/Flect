@@ -6,7 +6,7 @@ internal sealed class Suggest
 {
     private const long MiB = 1024L * 1024L;
 
-    private static readonly string[] ImageFormats = ["PNG", "JPG", "WEBP", "HEIC", "ICO", "GIF", "SVG"];
+    private static readonly string[] ImageFormats = ["PNG", "JPG", "WEBP", "AVIF", "HEIC", "ICO", "GIF", "BMP", "SVG"];
     private static readonly string[] VideoFormats = ["MP4", "MOV", "MKV", "M4A", "AVI", "WEBM", "FLV"];
     private static readonly string[] AudioFormats = ["MP3", "M4A", "WAV", "AIF", "AIFF", "AAC", "OGG", "WMA"];
 
@@ -287,9 +287,11 @@ internal sealed class Suggest
             "png" => (Kind.Image, "PNG"),
             "jpg" or "jpeg" => (Kind.Image, "JPG"),
             "webp" => (Kind.Image, "WEBP"),
+            "avif" => (Kind.Image, "AVIF"),
             "heic" or "heif" => (Kind.Image, "HEIC"),
             "ico" => (Kind.Image, "ICO"),
             "gif" => (Kind.Image, "GIF"),
+            "bmp" => (Kind.Image, "BMP"),
             "svg" => (Kind.Image, "SVG"),
             "mp4" => (Kind.Video, "MP4"),
             "mov" => (Kind.Video, "MOV"),

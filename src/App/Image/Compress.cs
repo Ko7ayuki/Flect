@@ -165,7 +165,7 @@ internal sealed class Compress(Request request) : Flect.Dispatch.Batch(request)
     private static bool IsLossy(MagickFormat format) => format switch
     {
         MagickFormat.Jpeg or MagickFormat.Jpg or MagickFormat.Jpe => true,
-        MagickFormat.WebP => true,
+        MagickFormat.WebP or MagickFormat.Avif => true,
         _ => false,
     };
 }

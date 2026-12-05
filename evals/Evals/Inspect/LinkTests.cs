@@ -24,13 +24,13 @@ public sealed class LinkTests
     [Fact]
     public void CopyTargetsArePathHashNeighboursOnly()
     {
-        Assert.True(Flect.Inspect.Suggest.Suggest.CanCopy("dialog.fileAnalyze.path"));
-        Assert.True(Flect.Inspect.Suggest.Suggest.CanCopy("dialog.fileAnalyze.linkTarget"));
-        Assert.True(Flect.Inspect.Suggest.Suggest.CanCopy("dialog.fileAnalyze.zoneUrl"));
-        Assert.True(Flect.Inspect.Suggest.Suggest.CanCopy("dialog.fileAnalyze.target"));
-        Assert.False(Flect.Inspect.Suggest.Suggest.CanCopy("dialog.fileAnalyze.size"));
-        Assert.False(Flect.Inspect.Suggest.Suggest.CanCopy("dialog.fileAnalyze.contents"));
-        Assert.False(Flect.Inspect.Suggest.Suggest.CanCopy(null));
+        Assert.True(Suggest.CanCopy("dialog.fileAnalyze.path"));
+        Assert.True(Suggest.CanCopy("dialog.fileAnalyze.linkTarget"));
+        Assert.True(Suggest.CanCopy("dialog.fileAnalyze.zoneUrl"));
+        Assert.True(Suggest.CanCopy("dialog.fileAnalyze.target"));
+        Assert.False(Suggest.CanCopy("dialog.fileAnalyze.size"));
+        Assert.False(Suggest.CanCopy("dialog.fileAnalyze.contents"));
+        Assert.False(Suggest.CanCopy(null));
     }
 
     [Fact]
@@ -68,7 +68,7 @@ public sealed class LinkTests
     public void ResizeUsesTheConfiguredPercents()
     {
         var image = new ImagePresets { ResizeA = 80, ResizeB = 12.5 };
-        var actions = new Flect.Inspect.Suggest.Suggest("clip.png", 10, new GeneralSettings(), image, new VideoPresets());
+        var actions = new Suggest("clip.png", 10, new GeneralSettings(), image, new VideoPresets());
 
         Assert.Equal(["80%", "12.5%", "Custom"], Labels(actions.Link("dialog.fileAnalyze.dimensions")));
         Assert.Equal(["image.resize?scale=80", "image.resize?scale=12.5", "image.resize?scale=custom"],
@@ -88,6 +88,14 @@ public sealed class LinkTests
 
         var heif = Actions("clip.heif", 10);
         Assert.DoesNotContain("image.convert?to=HEIC", Verbs(heif.Link("dialog.fileAnalyze.contents")));
+
+        var avif = Actions("clip.avif", 10);
+        Assert.DoesNotContain("image.convert?to=AVIF", Verbs(avif.Link("dialog.fileAnalyze.contents")));
+        Assert.Contains("image.convert?to=BMP", Verbs(avif.Link("dialog.fileAnalyze.contents")));
+
+        var bmp = Actions("clip.bmp", 10);
+        Assert.DoesNotContain("image.convert?to=BMP", Verbs(bmp.Link("dialog.fileAnalyze.contents")));
+        Assert.Contains("image.convert?to=AVIF", Verbs(bmp.Link("dialog.fileAnalyze.contents")));
 
         var folder = Paths.NewFolder("gif-links");
         var still = Path.Combine(folder, "still.gif");

@@ -68,7 +68,7 @@ Select as many files as you like - these run over the whole selection at once, n
 | **Resize** | Scale down by percentage, or to custom pixels |
 | **Compress** | Squeeze down to a target file size |
 | **Rotate** | Any angle - corners stay transparent, or turn white if the format has no alpha |
-| **Convert** | Between PNG, JPG, WEBP, HEIC, ICO, GIF and SVG |
+| **Convert** | Between PNG, JPG, WEBP, AVIF, HEIC, ICO, GIF, BMP and SVG |
 | **OCR** | Read the text out of an image, to a file, the clipboard, or just on screen |
 | **Remove Metadata** | Strip EXIF, GPS coordinates, comments and camera information |
 | **Remove Background** | Make one colour transparent |
@@ -133,7 +133,7 @@ Converting between TTF and OTF also converts the outlines between TrueType and C
 
 | From | To |
 | --- | --- |
-| **PNG, JPG, WEBP, HEIC, ICO, GIF, SVG** | Any other format in this row |
+| **PNG, JPG, WEBP, AVIF, HEIC, ICO, GIF, BMP, SVG** | Any other format in this row |
 | **MP4, MOV, MKV, M4A, AVI, WEBM, FLV** | Any other format in this row + GIF |
 | **MP3, WAV, AIF, AIFF, AAC, OGG, WMA** | Any other format in this row + M4A |
 | Video → **Extract Audio** | MP3, M4A, WAV, AIF, AIFF, AAC, OGG, WMA |
@@ -193,7 +193,7 @@ Open **Flect** from the Start menu.
 - **General** - Theme, language (English / 日本語 / 简体中文), when the progress window closes by itself, and a checkbox for every context-menu entry so you can hide the ones you never use.
 - **Folder** - Duplicate matching rules, whether deletions use the Recycle Bin, folders to skip while scanning, rename defaults, what counts as an "empty" folder, and the archive format used by folder compression (ZIP / 7z / TAR / tar.gz).
 - **Video** - Codec, hardware acceleration (NVENC / Quick Sync / AMF), whether to favour speed or quality, GIF export settings, thumbnail format (PNG / JPG), JPG quality and maximum width, the rotation fill colour, and the subtitle model, device, language and output format.
-- **Image** - WebP fallback for compression, the colour Remove Background keys out, and exactly which metadata gets stripped.
+- **Image** - WebP fallback for compression, WebP and AVIF quality, the colour Remove Background keys out, and exactly which metadata gets stripped.
 - **Text** - What to do with characters Shift_JIS cannot represent, and JSON key-sorting rules.
 - **Font** - WOFF2 compression level (Fast by default), the format and file names used by Split, and the font order used by Combine.
 - **OCR** - Recognition language, where the text goes, and the output encoding.
