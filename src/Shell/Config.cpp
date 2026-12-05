@@ -5,6 +5,8 @@ namespace {
 constexpr const wchar_t* kRoot = L"Software\\Flect";
 constexpr const wchar_t* kMenuKey = L"Software\\Flect\\Menu";
 constexpr const wchar_t* kPresetKey = L"Software\\Flect\\Presets";
+constexpr const wchar_t* kRoutineKey = L"Software\\Flect\\Routines";
+constexpr size_t kMaxRoutines = 256;
 
 constexpr ULONGLONG kCacheTtlMs = 1000;
 
@@ -73,6 +75,56 @@ void ReadPresets(std::vector<std::pair<std::wstring, std::wstring>>& into) {
   ::RegCloseKey(key);
 }
 
+DWORD ReadNumber(const std::wstring& subKey, const wchar_t* valueName) {
+  DWORD value = 0;
+  DWORD bytes = sizeof(value);
+  if (::RegGetValueW(HKEY_CURRENT_USER, subKey.c_str(), valueName, RRF_RT_REG_DWORD, nullptr, &value,
+                     &bytes) != ERROR_SUCCESS) {
+    return 0;
+  }
+  return value;
+}
+
+std::wstring Lower(std::wstring value) {
+  std::transform(value.begin(), value.end(), value.begin(),
+                 [](wchar_t c) { return static_cast<wchar_t>(::towlower(c)); });
+  return value;
+}
+
+void ReadRoutines(std::vector<RoutineEntry>& into) {
+  HKEY key = nullptr;
+  if (::RegOpenKeyExW(HKEY_CURRENT_USER, kRoutineKey, 0, KEY_ENUMERATE_SUB_KEYS, &key) !=
+      ERROR_SUCCESS) {
+    return;
+  }
+
+  std::vector<std::wstring> names;
+  for (DWORD index = 0; names.size() < kMaxRoutines; ++index) {
+    wchar_t name[64];
+    DWORD length = ARRAYSIZE(name);
+    const LSTATUS status =
+        ::RegEnumKeyExW(key, index, name, &length, nullptr, nullptr, nullptr, nullptr);
+    if (status == ERROR_NO_MORE_ITEMS) break;
+    if (status == ERROR_SUCCESS) names.emplace_back(name, length);
+  }
+  ::RegCloseKey(key);
+  std::sort(names.begin(), names.end());
+
+  for (const std::wstring& name : names) {
+    const std::wstring path = std::wstring(kRoutineKey) + L"\\" + name;
+    RoutineEntry entry;
+    entry.id = ReadString(path.c_str(), L"Id");
+    entry.name = ReadString(path.c_str(), L"Name");
+    entry.kind = ReadString(path.c_str(), L"Kind");
+    entry.manual = ReadNumber(path, L"Manual") != 0;
+    SplitHidden(Lower(ReadString(path.c_str(), L"Extensions")), entry.extensions);
+
+    if (entry.id.empty() || entry.kind.empty() || entry.extensions.empty()) continue;
+    if (entry.name.empty()) entry.name = entry.id;
+    into.push_back(std::move(entry));
+  }
+}
+
 ShellConfig ReadFromRegistry() {
   ShellConfig config;
 
@@ -81,6 +133,7 @@ ShellConfig ReadFromRegistry() {
 
   SplitHidden(ReadString(kMenuKey, L"Hidden"), config.hidden);
   ReadPresets(config.presets);
+  ReadRoutines(config.routines);
   return config;
 }
 

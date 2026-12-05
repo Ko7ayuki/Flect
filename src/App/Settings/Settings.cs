@@ -19,6 +19,7 @@ internal sealed class Settings
     public CodeSettings Code { get; set; } = new();
     public OutputSettings Output { get; set; } = new();
     public ExplorerPreview.PreviewSettings Preview { get; set; } = new();
+    public List<Routine> Routines { get; set; } = [];
 
     public static Settings Current => _current ??= Load();
 
@@ -26,6 +27,7 @@ internal sealed class Settings
     {
         var settings = SettingsFile.Read<Settings>(FileName);
         if (settings is null) return new Settings();
+        settings.Routines ??= [];
         if (settings.Version >= SchemaVersion) return settings;
 
         settings.Upgrade();

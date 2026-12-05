@@ -63,6 +63,7 @@
     <Using Include="Flect.Pdf" />
     <Using Include="Flect.Text" />
     <Using Include="Flect.Decompile" />
+    <Using Include="Flect.Routines" />
     <Using Include="Flect.Update" />
     <Using Include="Flect.I18n" />
   </ItemGroup>

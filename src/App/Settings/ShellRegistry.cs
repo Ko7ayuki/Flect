@@ -9,6 +9,7 @@ internal static class ShellRegistry
     private const string MenuKey = Root + @"\Menu";
     private const string PresetKey = Root + @"\Presets";
     private const string PreviewKey = Root + @"\Preview";
+    private const string RoutineKey = Root + @"\Routines";
 
     public static void Publish(Settings settings)
     {
@@ -33,6 +34,8 @@ internal static class ShellRegistry
                 preview.SetValue("SampleText", settings.Preview.SampleText, RegistryValueKind.String);
                 preview.SetValue("TrustedFolders", settings.Preview.TrustedFolders.ToArray(), RegistryValueKind.MultiString);
             }
+
+            PublishRoutines(settings.Routines);
 
             using var presets = Registry.CurrentUser.CreateSubKey(PresetKey);
             var image = settings.Image.Presets;
@@ -68,12 +71,32 @@ internal static class ShellRegistry
             Registry.CurrentUser.DeleteSubKeyTree(MenuKey, throwOnMissingSubKey: false);
             Registry.CurrentUser.DeleteSubKeyTree(PresetKey, throwOnMissingSubKey: false);
             Registry.CurrentUser.DeleteSubKeyTree(PreviewKey, throwOnMissingSubKey: false);
+            Registry.CurrentUser.DeleteSubKeyTree(RoutineKey, throwOnMissingSubKey: false);
 
             using var root = Registry.CurrentUser.OpenSubKey(Root, writable: true);
             root?.DeleteValue("Language", throwOnMissingValue: false);
         }
         catch (Exception)
         {
+        }
+    }
+
+    private static void PublishRoutines(IReadOnlyList<Routine>? routines)
+    {
+        Registry.CurrentUser.DeleteSubKeyTree(RoutineKey, throwOnMissingSubKey: false);
+        using var root = Registry.CurrentUser.CreateSubKey(RoutineKey);
+
+        var order = 0;
+        foreach (var routine in routines ?? [])
+        {
+            if (!Routine.IsValidId(routine.Id) || !RoutinePlan.IsRunnable(routine)) continue;
+
+            using var entry = root.CreateSubKey(order++.ToString("D3", CultureInfo.InvariantCulture));
+            entry.SetValue("Id", routine.Id, RegistryValueKind.String);
+            entry.SetValue("Name", RoutinePlan.DisplayName(routine), RegistryValueKind.String);
+            entry.SetValue("Kind", RoutinePlan.KindTag(routine.Kind), RegistryValueKind.String);
+            entry.SetValue("Extensions", string.Join(';', routine.Extensions.Select(extension => extension.ToLowerInvariant())), RegistryValueKind.String);
+            entry.SetValue("Manual", RoutinePlan.IsManual(RoutinePlan.Steps(routine)) ? 1 : 0, RegistryValueKind.DWord);
         }
     }
 
@@ -86,8 +109,7 @@ internal static class ShellRegistry
     };
 
     private static void Set(RegistryKey key, string name, double value) =>
-        key.SetValue(name, value.ToString("0.####", CultureInfo.InvariantCulture),
-                     RegistryValueKind.String);
+        key.SetValue(name, value.ToString("0.####", CultureInfo.InvariantCulture), RegistryValueKind.String);
 
     private static void Set(RegistryKey key, string name, long value) =>
         key.SetValue(name, value.ToString(CultureInfo.InvariantCulture), RegistryValueKind.String);

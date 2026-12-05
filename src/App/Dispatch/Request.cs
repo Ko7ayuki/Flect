@@ -42,6 +42,13 @@ internal sealed class Request
         var paths = ReadSelection(input);
         if (paths.Count == 0) return null;
 
+        return From(verb, paths);
+    }
+
+    public static Request? From(string verb, IReadOnlyList<string> paths)
+    {
+        if (string.IsNullOrWhiteSpace(verb) || paths.Count == 0) return null;
+
         var query = verb.Split('?', 2);
         var name = query[0].Split('.', 2);
         if (name.Length != 2) return null;
@@ -56,7 +63,7 @@ internal sealed class Request
             }
         }
 
-        return new Request(name[0], name[1], parameters, paths);
+        return new Request(name[0], name[1], parameters, [.. paths]);
     }
 
     private static List<string> ReadSelection(string listFile)

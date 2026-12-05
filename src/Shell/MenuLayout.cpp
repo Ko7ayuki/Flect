@@ -351,6 +351,44 @@ std::vector<MenuNode> BuildJar(const LabelTable& text) {
   return {Leaf(L"jar.decompile", text.decompile, L"jar.decompile")};
 }
 
+const wchar_t* RoutineKind(Category category) {
+  switch (category) {
+    case Category::Image:
+      return L"image";
+    case Category::Video:
+      return L"video";
+    case Category::Audio:
+      return L"audio";
+    case Category::Text:
+      return L"text";
+    case Category::Pdf:
+      return L"pdf";
+    case Category::Font:
+      return L"font";
+    default:
+      return nullptr;
+  }
+}
+
+std::vector<MenuNode> RoutineItems(const SelectionInfo& selection, const ShellConfig& config) {
+  std::vector<MenuNode> items;
+  const wchar_t* kind = RoutineKind(selection.category);
+  if (!kind || selection.extensions.empty()) return items;
+
+  for (const RoutineEntry& routine : config.routines) {
+    if (routine.kind != kind) continue;
+    if (routine.manual && selection.paths.size() != 1) continue;
+
+    const bool covered = std::all_of(
+        selection.extensions.begin(), selection.extensions.end(),
+        [&routine](const std::wstring& extension) { return routine.extensions.count(extension) != 0; });
+    if (!covered) continue;
+
+    items.push_back(Leaf(L"routine." + routine.id, routine.name, L"routine.run?id=" + routine.id));
+  }
+  return items;
+}
+
 std::vector<MenuNode> Prune(std::vector<MenuNode> nodes, const std::set<std::wstring>& hidden) {
   std::vector<MenuNode> kept;
   kept.reserve(nodes.size());
@@ -410,6 +448,13 @@ std::vector<MenuNode> MenuLayout::Build(const SelectionInfo& selection,
 
   if (selection.category != Category::Folder && selection.paths.size() == 1) {
     nodes.insert(nodes.begin(), Leaf(L"file.analyze", text.analyze, L"file.analyze"));
+  }
+
+  std::vector<MenuNode> routines = RoutineItems(selection, config);
+  if (routines.size() == 1) {
+    nodes.insert(nodes.begin(), Leaf(L"routine", text.routine, routines.front().verb));
+  } else if (routines.size() > 1) {
+    nodes.insert(nodes.begin(), Popup(L"routine", text.routine, std::move(routines)));
   }
 
   return nodes.empty() ? nodes : Prune(std::move(nodes), config.hidden);

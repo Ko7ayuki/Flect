@@ -11,6 +11,12 @@ internal sealed class Resize(Request request) : VideoBatch(request)
 
     public override bool Configure()
     {
+        if (PixelTarget.From(Request) is { } fixedSize)
+        {
+            _pixels = fixedSize;
+            return true;
+        }
+
         var scale = Request["scale"];
         if (!string.Equals(scale, "custom", StringComparison.OrdinalIgnoreCase))
         {

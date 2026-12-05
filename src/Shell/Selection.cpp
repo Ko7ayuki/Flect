@@ -227,6 +227,10 @@ SelectionInfo Sel::FromDataObject(IDataObject* dataObject) {
     }
 
     if (classification.format) info.formats.insert(classification.format);
+    if (!isDirectory) {
+      std::wstring extension = ExtensionOf(path);
+      if (!extension.empty()) info.extensions.insert(std::move(extension));
+    }
 
     if (!isDirectory) {
       if (sizeProbes < kMaxSizeProbes) {

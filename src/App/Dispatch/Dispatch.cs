@@ -4,6 +4,8 @@ internal static class Dispatch
 {
     public static TaskBase? Create(Request request) => request.Id switch
     {
+        "routine.run" => new Flect.Routines.RoutineRun(request),
+
         "folder.removeDuplicate" => new Flect.Folder.Duplicate.Duplicate(request),
         "folder.removeEmpty" => new Flect.Folder.Empty.Empty(request),
         "folder.tree" => new Flect.Folder.Tree.Tree(request),

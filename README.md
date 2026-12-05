@@ -129,6 +129,22 @@ RAR is read-only: Flect can extract `.rar` files but cannot create them. This is
 
 Converting between TTF and OTF also converts the outlines between TrueType and CFF, so hinting does not carry over. Variable fonts can be converted to WOFF and WOFF2 only. A TTC holds TrueType outlines and an OTC holds CFF outlines, so combining converts the fonts that do not match.
 
+### Routines
+
+Chain the actions you repeat into a single menu entry. Set a routine up once under **Routines** in the settings, then right-click a matching file and choose **Flect → Routine** to run every step in order.
+
+| Example | Steps |
+| --- | --- |
+| **Generate a compact icon** | Convert to ICO → Compress to 50 KB |
+| **Generate a Thumbnail** | Thumbnail → Compress to 2 MB → Remove background |
+
+- Choose which file types the routine applies to, such as PNG only or several image formats at once. Routines work with images, videos, audio, text files, PDFs and fonts.
+- Each step keeps its own values, like `50 KB` or `to ICO`, or asks for them every time it runs.
+- Steps that need a window, such as Trim, open in the middle of the run, and the routine carries on as soon as you save.
+- When a step changes the file type, the next steps follow it. A video becomes audio after Extract Audio, and an image becomes text after OCR.
+- Only the final file is saved next to the original, and intermediate files are removed. If any process fails, the result up to that point is kept.
+- When several routines match the same file, the menu lists them by name.
+
 ## Conversion style
 
 | From | To |
@@ -199,6 +215,7 @@ Open **Flect** from the Start menu.
 - **OCR** - Recognition language, where the text goes, and the output encoding.
 - **Output** - Define where the processed files should go. For each features with new file generation, you can determine the path that output files directory. Both relative and absolute path are supported.
 - **Preview** - Which file types Flect previews, previewers from other apps to replace, the code font, the sample text for font files, and trusted folders.
+- **Routines** - Chain operations into routines, choose the file types each one applies to, and name them when there are several.
 
 The menu presets (like `50%`, `10 MB`, `45°` entries) are editable here too.
 

@@ -23,6 +23,7 @@ internal static class OutputName
         {
             candidate = Path.Combine(directory, $"{stem} ({n}){ext}");
         }
+        OutputCapture.Current?.Record(candidate);
         return candidate;
     }
 
@@ -36,11 +37,16 @@ internal static class OutputName
         {
             candidate = Path.Combine(directory, $"{baseName} ({n})");
         }
+        OutputCapture.Current?.Record(candidate);
         return candidate;
     }
 
     public static string DirectoryFor(string source)
     {
+        var capture = OutputCapture.Current;
+        if (capture?.Staging is { } staging) return staging;
+
+        source = capture?.Origin ?? source;
         var fallback = Path.GetDirectoryName(source) ?? Directory.GetCurrentDirectory();
         var key = Flect.Settings.Output.OutputList.KeyFor(TaskId);
         var folders = Preferences.Current.Output?.Folders;

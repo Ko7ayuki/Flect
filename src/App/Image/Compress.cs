@@ -10,11 +10,14 @@ internal sealed class Compress(Request request) : Flect.Dispatch.Batch(request)
     private const uint MinimumEdge = 32;
 
     private long _target;
+    private bool _webpFallback = true;
 
     public override string Title => Loc.T("menu.image.compress");
 
     public override bool Configure()
     {
+        _webpFallback = !string.Equals(Request["fallback"], "off", StringComparison.OrdinalIgnoreCase);
+
         var bytes = Request["bytes"];
         if (string.Equals(bytes, "custom", StringComparison.OrdinalIgnoreCase))
         {
@@ -48,7 +51,7 @@ internal sealed class Compress(Request request) : Flect.Dispatch.Batch(request)
         }
 
         using var image = new MagickImage(path);
-        var attempt = Squeeze(image, _target, progress.Token);
+        var attempt = Squeeze(image, _target, _webpFallback, progress.Token);
 
         var output = Flect.Files.OutputName.Derive(path, "_compressed", attempt.AsWebp ? ".webp" : null);
         using (var working = new Flect.Files.TempFile(output))
@@ -72,13 +75,14 @@ internal sealed class Compress(Request request) : Flect.Dispatch.Batch(request)
 
     private readonly record struct Attempt(byte[] Data, bool Reached, bool AsWebp);
 
-    private static Attempt Squeeze(MagickImage image, long target, CancellationToken token)
+    private static Attempt Squeeze(MagickImage image, long target, bool webpFallback, CancellationToken token)
     {
         using var native = (MagickImage)image.Clone();
         var (bytes, reached) = Shrink(native, target, token);
 
         if (reached) return new Attempt(bytes, true, false);
-        if (!Preferences.Current.Image.AllowWebpFallback || image.Format == MagickFormat.WebP)
+        if (!webpFallback || !Preferences.Current.Image.AllowWebpFallback ||
+            image.Format == MagickFormat.WebP)
         {
             return new Attempt(bytes, false, false);
         }

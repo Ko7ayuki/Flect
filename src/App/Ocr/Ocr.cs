@@ -14,6 +14,7 @@ internal sealed class Ocr(Request request) : Flect.Dispatch.Batch(request)
     private readonly StringBuilder _collected = new();
 
     private OcrSettings _settings = new();
+    private OcrOutput _output;
     private string? _summary;
 
     public override string Title => Loc.T("menu.image.ocr");
@@ -23,6 +24,9 @@ internal sealed class Ocr(Request request) : Flect.Dispatch.Batch(request)
     public override bool Configure()
     {
         _settings = Preferences.Current.Ocr;
+        _output = string.Equals(Request["output"], "file", StringComparison.OrdinalIgnoreCase)
+            ? OcrOutput.TextFile
+            : _settings.Output;
         NoticeWindow.ShowOnce(OcrLanguages.Installed().Select(language => language.Display).ToList());
         return true;
     }
@@ -45,7 +49,7 @@ internal sealed class Ocr(Request request) : Flect.Dispatch.Batch(request)
             return;
         }
 
-        if (_settings.Output != OcrOutput.TextFile)
+        if (_output != OcrOutput.TextFile)
         {
             Collect(path, text);
             return;
@@ -59,10 +63,10 @@ internal sealed class Ocr(Request request) : Flect.Dispatch.Batch(request)
 
     public override void Present()
     {
-        if (_settings.Output == OcrOutput.TextFile || _collected.Length == 0) return;
+        if (_output == OcrOutput.TextFile || _collected.Length == 0) return;
 
         var text = _collected.ToString();
-        if (_settings.Output == OcrOutput.Clipboard)
+        if (_output == OcrOutput.Clipboard)
         {
             try
             {

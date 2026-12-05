@@ -17,6 +17,8 @@
       <SolidColorBrush x:Key="Brush.AccentText"     Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="Brush.Danger"         Color="#FFDC2626" />
       <SolidColorBrush x:Key="Brush.Success"        Color="#FF16A34A" />
+      <SolidColorBrush x:Key="Brush.Warning"        Color="#FFB45309" />
+      <SolidColorBrush x:Key="Brush.WarningSoft"    Color="#FFFEF3C7" />
       <SolidColorBrush x:Key="Brush.Hover"          Color="#FFEEF0F4" />
       <SolidColorBrush x:Key="Brush.HoverSoft"      Color="#FFEDEBFE" />
       <SolidColorBrush x:Key="Brush.Pressed"        Color="#FFE2E4EA" />

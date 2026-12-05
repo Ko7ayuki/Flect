@@ -17,6 +17,8 @@ internal static class Catalog
 
     private static IReadOnlyList<MenuEntry> Build() =>
     [
+        MenuEntry.Leaf("routine", "Routine"),
+
         MenuEntry.Leaf("file.analyze", "Analyze"),
 
         MenuEntry.Group("folder", "Folder",

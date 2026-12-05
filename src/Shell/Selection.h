@@ -10,6 +10,8 @@ struct SelectionInfo {
 
   std::set<std::wstring> formats;
 
+  std::set<std::wstring> extensions;
+
   unsigned long long maxSize = 0;
 
   bool allJson = false;

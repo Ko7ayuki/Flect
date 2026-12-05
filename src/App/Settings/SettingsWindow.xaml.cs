@@ -10,7 +10,7 @@ public partial class SettingsWindow : Window
     [
         "settings.nav.general", "settings.nav.folder", "settings.nav.video",
         "settings.nav.image", "settings.nav.text", "settings.nav.font", "settings.nav.ocr", "settings.nav.code",
-        "settings.nav.output", "settings.nav.preview",
+        "settings.nav.output", "settings.nav.preview", "settings.nav.routine",
     ];
 
     private readonly UserControl[] _pages;
@@ -25,7 +25,7 @@ public partial class SettingsWindow : Window
         Backdrop.Apply(this);
 
         _settings = Settings.Load();
-        _pages = [PageGeneral, PageFolder, PageVideo, PageImage, PageText, PageFont, PageOcr, PageCode, PageOutput, PagePreview];
+        _pages = [PageGeneral, PageFolder, PageVideo, PageImage, PageText, PageFont, PageOcr, PageCode, PageOutput, PagePreview, PageRoutine];
 
         Title = Loc.T("settings.title");
         SubtitleText.Text = Version();
@@ -109,6 +109,7 @@ public partial class SettingsWindow : Window
         7 => NavCode,
         8 => NavOutput,
         9 => NavPreview,
+        10 => NavRoutine,
         _ => NavGeneral,
     };
 
@@ -138,6 +139,7 @@ public partial class SettingsWindow : Window
         if (_settings.General.Language == previousLanguage) return false;
 
         Loc.Use(_settings.General.Language);
+        ShellRegistry.Publish(_settings);
         Replace();
         return true;
     }

@@ -18,6 +18,8 @@ internal static class Theme
         ("Brush.AccentText", "#FFFFFFFF", "#FF14151D"),
         ("Brush.Danger", "#FFDC2626", "#FFF87171"),
         ("Brush.Success", "#FF16A34A", "#FF4ADE80"),
+        ("Brush.Warning", "#FFB45309", "#FFFBBF24"),
+        ("Brush.WarningSoft", "#FFFEF3C7", "#FF3A2F14"),
         ("Brush.Hover", "#FFEEF0F4", "#FF272935"),
         ("Brush.HoverSoft", "#FFEDEBFE", "#FF26263D"),
         ("Brush.Pressed", "#FFE2E4EA", "#FF23242E"),
